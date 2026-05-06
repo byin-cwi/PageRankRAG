@@ -1,0 +1,346 @@
+{
+  "nodes": [
+    {
+      "id": "character:林黛玉",
+      "label": "林黛玉",
+      "type": "character",
+      "part": null,
+      "score": 0.524002,
+      "cluster": "家族衰败主题"
+    },
+    {
+      "id": "character:贾宝玉",
+      "label": "贾宝玉",
+      "type": "character",
+      "part": null,
+      "score": 0.635319,
+      "cluster": "叙事与语言风格信号"
+    },
+    {
+      "id": "event:黛玉之死",
+      "label": "黛玉之死",
+      "type": "event",
+      "part": null,
+      "score": 0.365614,
+      "cluster": "家族衰败主题"
+    },
+    {
+      "id": "motif:玉",
+      "label": "玉",
+      "type": "motif",
+      "part": null,
+      "score": 0.775447,
+      "cluster": "宝黛钗关系结构"
+    },
+    {
+      "id": "theme:情",
+      "label": "情",
+      "type": "theme",
+      "part": null,
+      "score": 0.610725,
+      "cluster": "叙事与语言风格信号"
+    },
+    {
+      "id": "motif:葬花",
+      "label": "葬花",
+      "type": "motif",
+      "part": null,
+      "score": 0.510075,
+      "cluster": "林黛玉人物弧线"
+    },
+    {
+      "id": "character:王熙凤",
+      "label": "王熙凤",
+      "type": "character",
+      "part": null,
+      "score": 0.556055,
+      "cluster": "叙事与语言风格信号"
+    },
+    {
+      "id": "character:薛宝钗",
+      "label": "薛宝钗",
+      "type": "character",
+      "part": null,
+      "score": 0.530052,
+      "cluster": "叙事与语言风格信号"
+    },
+    {
+      "id": "motif:泪",
+      "label": "泪",
+      "type": "motif",
+      "part": null,
+      "score": 0.408433,
+      "cluster": "林黛玉人物弧线"
+    },
+    {
+      "id": "motif:石",
+      "label": "石",
+      "type": "motif",
+      "part": null,
+      "score": 0.395772,
+      "cluster": "宝黛钗关系结构"
+    },
+    {
+      "id": "event:宝玉成婚",
+      "label": "宝玉成婚",
+      "type": "event",
+      "part": null,
+      "score": 0.548289,
+      "cluster": "宝黛钗关系结构"
+    },
+    {
+      "id": "character:贾母",
+      "label": "贾母",
+      "type": "character",
+      "part": null,
+      "score": 0.691432,
+      "cluster": "家族衰败主题"
+    },
+    {
+      "id": "theme:命",
+      "label": "命",
+      "type": "theme",
+      "part": null,
+      "score": 0.623629,
+      "cluster": "叙事与语言风格信号"
+    },
+    {
+      "id": "event:太虚幻境",
+      "label": "太虚幻境",
+      "type": "event",
+      "part": null,
+      "score": 0.79087,
+      "cluster": "伏笔与判词回收"
+    },
+    {
+      "id": "event:金陵十二钗",
+      "label": "金陵十二钗",
+      "type": "event",
+      "part": null,
+      "score": 0.780807,
+      "cluster": "伏笔与判词回收"
+    },
+    {
+      "id": "poem:词",
+      "label": "词",
+      "type": "poem",
+      "part": null,
+      "score": 0.715327,
+      "cluster": "叙事与语言风格信号"
+    },
+    {
+      "id": "motif:太虚幻境",
+      "label": "太虚幻境",
+      "type": "motif",
+      "part": null,
+      "score": 0.697276,
+      "cluster": "伏笔与判词回收"
+    },
+    {
+      "id": "poem:太虚幻境",
+      "label": "太虚幻境",
+      "type": "poem",
+      "part": null,
+      "score": 0.697276,
+      "cluster": "伏笔与判词回收"
+    },
+    {
+      "id": "poem:金陵十二钗",
+      "label": "金陵十二钗",
+      "type": "poem",
+      "part": null,
+      "score": 0.688133,
+      "cluster": "伏笔与判词回收"
+    },
+    {
+      "id": "location:太虚幻境",
+      "label": "太虚幻境",
+      "type": "location",
+      "part": null,
+      "score": 0.637276,
+      "cluster": "伏笔与判词回收"
+    },
+    {
+      "id": "event:贾府败落",
+      "label": "贾府败落",
+      "type": "event",
+      "part": null,
+      "score": 0.677532,
+      "cluster": "家族衰败主题"
+    },
+    {
+      "id": "event:抄检大观园",
+      "label": "抄检大观园",
+      "type": "event",
+      "part": null,
+      "score": 0.479988,
+      "cluster": "家族衰败主题"
+    },
+    {
+      "id": "poem:诗",
+      "label": "诗",
+      "type": "poem",
+      "part": null,
+      "score": 0.731795,
+      "cluster": "叙事与语言风格信号"
+    },
+    {
+      "id": "theme:礼",
+      "label": "礼",
+      "type": "theme",
+      "part": null,
+      "score": 0.577282,
+      "cluster": "叙事与语言风格信号"
+    },
+    {
+      "id": "theme:梦",
+      "label": "梦",
+      "type": "theme",
+      "part": null,
+      "score": 0.56287,
+      "cluster": "叙事与语言风格信号"
+    },
+    {
+      "id": "motif:梦",
+      "label": "梦",
+      "type": "motif",
+      "part": null,
+      "score": 0.54287,
+      "cluster": "叙事与语言风格信号"
+    }
+  ],
+  "edges": [
+    {
+      "source": "motif:葬花",
+      "target": "event:黛玉之死",
+      "type": "continuation",
+      "weight": 0.85
+    },
+    {
+      "source": "event:黛玉之死",
+      "target": "motif:葬花",
+      "type": "continuation",
+      "weight": 0.85
+    },
+    {
+      "source": "character:贾宝玉",
+      "target": "character:林黛玉",
+      "type": "co_occurs_with",
+      "weight": 0.8
+    },
+    {
+      "source": "character:林黛玉",
+      "target": "character:贾宝玉",
+      "type": "co_occurs_with",
+      "weight": 0.8
+    },
+    {
+      "source": "character:贾宝玉",
+      "target": "character:贾母",
+      "type": "co_occurs_with",
+      "weight": 0.8
+    },
+    {
+      "source": "character:贾母",
+      "target": "character:贾宝玉",
+      "type": "co_occurs_with",
+      "weight": 0.8
+    },
+    {
+      "source": "character:林黛玉",
+      "target": "character:贾母",
+      "type": "co_occurs_with",
+      "weight": 0.8
+    },
+    {
+      "source": "character:贾母",
+      "target": "character:林黛玉",
+      "type": "co_occurs_with",
+      "weight": 0.8
+    },
+    {
+      "source": "character:贾宝玉",
+      "target": "character:王熙凤",
+      "type": "co_occurs_with",
+      "weight": 0.8
+    },
+    {
+      "source": "character:王熙凤",
+      "target": "character:贾宝玉",
+      "type": "co_occurs_with",
+      "weight": 0.8
+    },
+    {
+      "source": "event:宝玉成婚",
+      "target": "event:黛玉之死",
+      "type": "contrast",
+      "weight": 0.85
+    },
+    {
+      "source": "event:黛玉之死",
+      "target": "event:宝玉成婚",
+      "type": "contrast",
+      "weight": 0.85
+    },
+    {
+      "source": "event:金陵十二钗",
+      "target": "event:黛玉之死",
+      "type": "prophecy_link",
+      "weight": 0.85
+    },
+    {
+      "source": "event:黛玉之死",
+      "target": "event:金陵十二钗",
+      "type": "prophecy_link",
+      "weight": 0.85
+    },
+    {
+      "source": "event:太虚幻境",
+      "target": "event:金陵十二钗",
+      "type": "prophecy_link",
+      "weight": 0.85
+    },
+    {
+      "source": "event:金陵十二钗",
+      "target": "event:太虚幻境",
+      "type": "prophecy_link",
+      "weight": 0.85
+    },
+    {
+      "source": "character:贾宝玉",
+      "target": "character:薛宝钗",
+      "type": "co_occurs_with",
+      "weight": 0.8
+    },
+    {
+      "source": "character:薛宝钗",
+      "target": "character:贾宝玉",
+      "type": "co_occurs_with",
+      "weight": 0.8
+    },
+    {
+      "source": "event:抄检大观园",
+      "target": "event:贾府败落",
+      "type": "continuation",
+      "weight": 0.85
+    },
+    {
+      "source": "event:贾府败落",
+      "target": "event:抄检大观园",
+      "type": "continuation",
+      "weight": 0.85
+    },
+    {
+      "source": "character:林黛玉",
+      "target": "character:薛宝钗",
+      "type": "co_occurs_with",
+      "weight": 0.8
+    },
+    {
+      "source": "character:薛宝钗",
+      "target": "character:林黛玉",
+      "type": "co_occurs_with",
+      "weight": 0.8
+    }
+  ]
+}

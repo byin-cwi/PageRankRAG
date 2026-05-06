@@ -16,6 +16,14 @@ The goal is to reduce local routing failures in long-document RAG. A pure tree r
 
 This repository is an extension of the MIT-licensed PageIndex project, not a replacement. Existing PageIndex APIs, scripts, examples, and notebooks remain compatible.
 
+**From Retrieval to Discovery.**
+
+PageIndex builds the document tree. PageRankRAG turns it into an evidence graph and retrieves by relevance propagation.
+
+PageIndex 为长文档 RAG 提供了层级文档索引，但基于树的检索可能受到局部路由错误和跨分支证据传播不足的限制。我们将 PageIndex 文档树扩展为异构文档证据图，并使用查询条件化 Personalized PageRank 在章节、页面、实体、主题、引用、事件和意象之间传播相关性，从而提升复杂长文档问答中的证据链检索能力。
+
+PageIndex provides a hierarchical document index for long-document RAG, but tree-based retrieval may suffer from local routing errors and limited cross-branch evidence propagation. We extend the PageIndex tree into a heterogeneous document evidence graph and apply query-conditioned Personalized PageRank to propagate relevance across chapters, sections, entities, motifs, references, and events. This enables more robust evidence-chain retrieval for complex long-document QA.
+
 ## What This Adds
 
 - `pageindex.graph`: graph retrieval extension layer.
