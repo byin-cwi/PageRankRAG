@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860">
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #24292F; }
+.title { font-size: 26px; font-weight: 700; }
+.subtitle { font-size: 13px; fill: #57606A; }
+.section { font-size: 17px; font-weight: 700; }
+.label { font-size: 12px; fill: #57606A; }
+.small { font-size: 11px; fill: #57606A; }
+.metric { font-size: 12px; font-weight: 600; }
+</style>
+<rect width="1200" height="860" fill="#FFFFFF"/>
+<text x="40.00" y="42.00" class="title">PageIndex Tree Route vs PageRankRAG PPR Graph Retrieval</text>
+<text x="40.00" y="66.00" class="subtitle">Real PageIndex trees, top_k=5. Green cells are gold evidence nodes retrieved by each method.</text>
+<rect x="40.00" y="100.00" width="520.00" height="260.00" fill="#F6F8FA" rx="8"/>
+<rect x="40" y="100" width="520" height="260" fill="none" stroke="#D0D7DE" rx="8"/>
+<text x="60.00" y="130.00" class="section">Aggregate Retrieval Metrics</text>
+<line x1="94" y1="312" x2="494" y2="312" stroke="#D0D7DE"/>
+<line x1="94" y1="152" x2="94" y2="312" stroke="#D0D7DE"/>
+<line x1="90" y1="312.0" x2="494" y2="312.0" stroke="#EAEFF8" stroke-width="1"/>
+<text x="60.00" y="316.00" class="small">0.0</text>
+<line x1="90" y1="232.0" x2="494" y2="232.0" stroke="#EAEFF8" stroke-width="1"/>
+<text x="60.00" y="236.00" class="small">0.5</text>
+<line x1="90" y1="152.0" x2="494" y2="152.0" stroke="#EAEFF8" stroke-width="1"/>
+<text x="60.00" y="156.00" class="small">1.0</text>
+<text x="110.00" y="340.00" class="label">RECALL</text>
+<rect x="110.00" y="298.67" width="28.00" height="13.33" fill="#8A8F98" rx="3"/>
+<text x="109.00" y="292.67" class="small">0.08</text>
+<rect x="146.00" y="234.67" width="28.00" height="77.33" fill="#1F6FEB" rx="3"/>
+<text x="145.00" y="228.67" class="small">0.48</text>
+<text x="210.00" y="340.00" class="label">PRECISION</text>
+<rect x="210.00" y="301.33" width="28.00" height="10.67" fill="#8A8F98" rx="3"/>
+<text x="209.00" y="295.33" class="small">0.07</text>
+<rect x="246.00" y="248.00" width="28.00" height="64.00" fill="#1F6FEB" rx="3"/>
+<text x="245.00" y="242.00" class="small">0.40</text>
+<text x="310.00" y="340.00" class="label">MRR</text>
+<rect x="310.00" y="258.67" width="28.00" height="53.33" fill="#8A8F98" rx="3"/>
+<text x="309.00" y="252.67" class="small">0.33</text>
+<rect x="346.00" y="152.00" width="28.00" height="160.00" fill="#1F6FEB" rx="3"/>
+<text x="345.00" y="146.00" class="small">1.00</text>
+<text x="410.00" y="340.00" class="label">NDCG</text>
+<rect x="410.00" y="291.18" width="28.00" height="20.82" fill="#8A8F98" rx="3"/>
+<text x="409.00" y="285.18" class="small">0.13</text>
+<rect x="446.00" y="219.76" width="28.00" height="92.24" fill="#1F6FEB" rx="3"/>
+<text x="445.00" y="213.76" class="small">0.58</text>
+<rect x="620.00" y="100.00" width="520.00" height="260.00" fill="#F6F8FA" rx="8"/>
+<rect x="620" y="100" width="520" height="260" fill="none" stroke="#D0D7DE" rx="8"/>
+<text x="640.00" y="130.00" class="section">Recall@5 By Query</text>
+<line x1="674" y1="312" x2="1109" y2="312" stroke="#D0D7DE"/>
+<line x1="674" y1="152" x2="674" y2="312" stroke="#D0D7DE"/>
+<line x1="670" y1="312.0" x2="1109" y2="312.0" stroke="#EAEFF8" stroke-width="1"/>
+<text x="640.00" y="316.00" class="small">0.0</text>
+<line x1="670" y1="232.0" x2="1109" y2="232.0" stroke="#EAEFF8" stroke-width="1"/>
+<text x="640.00" y="236.00" class="small">0.5</text>
+<line x1="670" y1="152.0" x2="1109" y2="152.0" stroke="#EAEFF8" stroke-width="1"/>
+<text x="640.00" y="156.00" class="small">1.0</text>
+<rect x="692.00" y="272.00" width="32.00" height="40.00" fill="#8A8F98" rx="3"/>
+<text x="691.00" y="266.00" class="small">0.25</text>
+<rect x="734.00" y="192.00" width="32.00" height="120.00" fill="#1F6FEB" rx="3"/>
+<text x="733.00" y="186.00" class="small">0.75</text>
+<text x="688.00" y="336.00" class="label">disney_free_cash_flow</text>
+<rect x="837.00" y="312.00" width="32.00" height="0.00" fill="#8A8F98" rx="3"/>
+<text x="836.00" y="306.00" class="small">0.00</text>
+<rect x="879.00" y="280.00" width="32.00" height="32.00" fill="#1F6FEB" rx="3"/>
+<text x="878.00" y="274.00" class="small">0.20</text>
+<text x="833.00" y="336.00" class="label">reg_bi_obligations</text>
+<rect x="982.00" y="312.00" width="32.00" height="0.00" fill="#8A8F98" rx="3"/>
+<text x="981.00" y="306.00" class="small">0.00</text>
+<rect x="1024.00" y="232.00" width="32.00" height="80.00" fill="#1F6FEB" rx="3"/>
+<text x="1023.00" y="226.00" class="small">0.50</text>
+<text x="978.00" y="336.00" class="label">reg_bi_conflicts</text>
+<rect x="40.00" y="410.00" width="1100.00" height="370.00" fill="#F6F8FA" rx="8"/>
+<rect x="40" y="410" width="1100" height="370" fill="none" stroke="#D0D7DE" rx="8"/>
+<text x="60.00" y="440.00" class="section">Gold Evidence Coverage</text>
+<text x="64.00" y="462.00" class="metric">disney_free_cash_flow</text>
+<text x="64.00" y="480.00" class="small">How did cash from operations and capital</text>
+<text x="64.00" y="494.00" class="small">expenditures affect free cash flow?</text>
+<text x="440.00" y="462.00" class="metric">tree_route</text>
+<rect x="440.00" y="480.00" width="34.00" height="24.00" fill="#D0D7DE" rx="4"/>
+<text x="444.00" y="496.00" class="small" fill="#57606A">0028</text>
+<rect x="484.00" y="480.00" width="34.00" height="24.00" fill="#D0D7DE" rx="4"/>
+<text x="488.00" y="496.00" class="small" fill="#57606A">0029</text>
+<rect x="528.00" y="480.00" width="34.00" height="24.00" fill="#16A34A" rx="4"/>
+<text x="532.00" y="496.00" class="small" fill="#FFFFFF">0033</text>
+<rect x="572.00" y="480.00" width="34.00" height="24.00" fill="#D0D7DE" rx="4"/>
+<text x="576.00" y="496.00" class="small" fill="#57606A">0038</text>
+<text x="440.00" y="518.00" class="small">hits: THE WALT DISNEY COMPANY CONDE...</text>
+<text x="770.00" y="462.00" class="metric">ppr_graph</text>
+<rect x="770.00" y="480.00" width="34.00" height="24.00" fill="#16A34A" rx="4"/>
+<text x="774.00" y="496.00" class="small" fill="#FFFFFF">0028</text>
+<rect x="814.00" y="480.00" width="34.00" height="24.00" fill="#16A34A" rx="4"/>
+<text x="818.00" y="496.00" class="small" fill="#FFFFFF">0029</text>
+<rect x="858.00" y="480.00" width="34.00" height="24.00" fill="#D0D7DE" rx="4"/>
+<text x="862.00" y="496.00" class="small" fill="#57606A">0033</text>
+<rect x="902.00" y="480.00" width="34.00" height="24.00" fill="#16A34A" rx="4"/>
+<text x="906.00" y="496.00" class="small" fill="#FFFFFF">0038</text>
+<text x="770.00" y="518.00" class="small">hits: Cash from Operations, Capital</text>
+<text x="770.00" y="532.00" class="small">Expenditures, Free cash flow</text>
+<text x="64.00" y="550.00" class="metric">reg_bi_obligations</text>
+<text x="64.00" y="568.00" class="small">What obligations must broker-dealers satisfy</text>
+<text x="64.00" y="582.00" class="small">under Regulation Best Interest?</text>
+<text x="440.00" y="550.00" class="metric">tree_route</text>
+<rect x="440.00" y="568.00" width="34.00" height="24.00" fill="#D0D7DE" rx="4"/>
+<text x="444.00" y="584.00" class="small" fill="#57606A">0018</text>
+<rect x="484.00" y="568.00" width="34.00" height="24.00" fill="#D0D7DE" rx="4"/>
+<text x="488.00" y="584.00" class="small" fill="#57606A">0019</text>
+<rect x="528.00" y="568.00" width="34.00" height="24.00" fill="#D0D7DE" rx="4"/>
+<text x="532.00" y="584.00" class="small" fill="#57606A">0020</text>
+<rect x="572.00" y="568.00" width="34.00" height="24.00" fill="#D0D7DE" rx="4"/>
+<text x="576.00" y="584.00" class="small" fill="#57606A">0021</text>
+<rect x="616.00" y="568.00" width="34.00" height="24.00" fill="#D0D7DE" rx="4"/>
+<text x="620.00" y="584.00" class="small" fill="#57606A">0022</text>
+<text x="440.00" y="606.00" class="small">hits: none</text>
+<text x="770.00" y="550.00" class="metric">ppr_graph</text>
+<rect x="770.00" y="568.00" width="34.00" height="24.00" fill="#16A34A" rx="4"/>
+<text x="774.00" y="584.00" class="small" fill="#FFFFFF">0018</text>
+<rect x="814.00" y="568.00" width="34.00" height="24.00" fill="#D0D7DE" rx="4"/>
+<text x="818.00" y="584.00" class="small" fill="#57606A">0019</text>
+<rect x="858.00" y="568.00" width="34.00" height="24.00" fill="#D0D7DE" rx="4"/>
+<text x="862.00" y="584.00" class="small" fill="#57606A">0020</text>
+<rect x="902.00" y="568.00" width="34.00" height="24.00" fill="#D0D7DE" rx="4"/>
+<text x="906.00" y="584.00" class="small" fill="#57606A">0021</text>
+<rect x="946.00" y="568.00" width="34.00" height="24.00" fill="#D0D7DE" rx="4"/>
+<text x="950.00" y="584.00" class="small" fill="#57606A">0022</text>
+<text x="770.00" y="606.00" class="small">hits: Components of Regulation Best...</text>
+<text x="64.00" y="638.00" class="metric">reg_bi_conflicts</text>
+<text x="64.00" y="656.00" class="small">How must broker-dealers handle material</text>
+<text x="64.00" y="670.00" class="small">conflicts of interest and financial incentives?</text>
+<text x="440.00" y="638.00" class="metric">tree_route</text>
+<rect x="440.00" y="656.00" width="34.00" height="24.00" fill="#D0D7DE" rx="4"/>
+<text x="444.00" y="672.00" class="small" fill="#57606A">0021</text>
+<rect x="484.00" y="656.00" width="34.00" height="24.00" fill="#D0D7DE" rx="4"/>
+<text x="488.00" y="672.00" class="small" fill="#57606A">0042</text>
+<rect x="528.00" y="656.00" width="34.00" height="24.00" fill="#D0D7DE" rx="4"/>
+<text x="532.00" y="672.00" class="small" fill="#57606A">0045</text>
+<rect x="572.00" y="656.00" width="34.00" height="24.00" fill="#D0D7DE" rx="4"/>
+<text x="576.00" y="672.00" class="small" fill="#57606A">0060</text>
+<text x="440.00" y="694.00" class="small">hits: none</text>
+<text x="770.00" y="638.00" class="metric">ppr_graph</text>
+<rect x="770.00" y="656.00" width="34.00" height="24.00" fill="#D0D7DE" rx="4"/>
+<text x="774.00" y="672.00" class="small" fill="#57606A">0021</text>
+<rect x="814.00" y="656.00" width="34.00" height="24.00" fill="#16A34A" rx="4"/>
+<text x="818.00" y="672.00" class="small" fill="#FFFFFF">0042</text>
+<rect x="858.00" y="656.00" width="34.00" height="24.00" fill="#16A34A" rx="4"/>
+<text x="862.00" y="672.00" class="small" fill="#FFFFFF">0045</text>
+<rect x="902.00" y="656.00" width="34.00" height="24.00" fill="#D0D7DE" rx="4"/>
+<text x="906.00" y="672.00" class="small" fill="#57606A">0060</text>
+<text x="770.00" y="694.00" class="small">hits: Obligation to Establish, Main...,</text>
+<text x="770.00" y="708.00" class="small">Obligation to Establish, Main...</text>
+<rect x="40.00" y="798.00" width="16.00" height="16.00" fill="#8A8F98" rx="3"/>
+<text x="64.00" y="810.00" class="label">PageIndex-style tree_route</text>
+<rect x="250.00" y="798.00" width="16.00" height="16.00" fill="#1F6FEB" rx="3"/>
+<text x="274.00" y="810.00" class="label">PageRankRAG ppr_graph</text>
+<rect x="460.00" y="798.00" width="16.00" height="16.00" fill="#16A34A" rx="3"/>
+<text x="484.00" y="810.00" class="label">gold evidence retrieved</text>
+<rect x="660.00" y="798.00" width="16.00" height="16.00" fill="#D0D7DE" rx="3"/>
+<text x="684.00" y="810.00" class="label">gold evidence missed</text>
+</svg>

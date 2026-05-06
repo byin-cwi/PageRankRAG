@@ -1,0 +1,71 @@
+query_index,group,method,recall,precision,mrr,ndcg,hits,top_nodes,query
+1,disney_free_cash_flow,tree_route,0.25,0.2,1.0,0.3903800499921017,0033,0033,How did cash from operations and capital expenditures affect free cash flow?
+1,disney_free_cash_flow,ppr_graph,0.75,0.6,1.0,0.8318724637288826,0038 0029 0028,0038 0029 0028 0037 0021,How did cash from operations and capital expenditures affect free cash flow?
+2,disney_free_cash_flow,tree_route,0.25,0.2,1.0,0.3903800499921017,0033,0033,Why did free cash flow decrease despite higher cash provided by operations?
+2,disney_free_cash_flow,ppr_graph,0.5,0.4,1.0,0.6366824387328317,0038 0028,0038 0028 0037 0035 0036,Why did free cash flow decrease despite higher cash provided by operations?
+3,disney_free_cash_flow,tree_route,0.25,0.2,1.0,0.3903800499921017,0033,0033,What drove the change in free cash flow year over year?
+3,disney_free_cash_flow,ppr_graph,0.5,0.4,1.0,0.5585075862632192,0038 0028,0038 0037 0035 0028 0036,What drove the change in free cash flow year over year?
+4,disney_free_cash_flow,tree_route,0.25,0.2,1.0,0.3903800499921017,0033,0033,"How did higher investments in parks, resorts, and other property affect free cash flow?"
+4,disney_free_cash_flow,ppr_graph,0.5,0.4,1.0,0.5413996682199069,0038 0028,0038 0037 0035 0021 0028,"How did higher investments in parks, resorts, and other property affect free cash flow?"
+5,disney_free_cash_flow,tree_route,0.25,0.2,1.0,0.3903800499921017,0033,0033,"What is the relationship between cash from operations, capital expenditures, and free cash flow?"
+5,disney_free_cash_flow,ppr_graph,0.75,0.6,1.0,0.8318724637288826,0038 0029 0028,0038 0029 0028 0037 0021,"What is the relationship between cash from operations, capital expenditures, and free cash flow?"
+6,disney_free_cash_flow,tree_route,0.25,0.2,1.0,0.3903800499921017,0033,0033,Which financial statement sections explain the change in Disney's free cash flow?
+6,disney_free_cash_flow,ppr_graph,0.5,0.4,1.0,0.5413996682199069,0038 0028,0038 0037 0035 0036 0028,Which financial statement sections explain the change in Disney's free cash flow?
+7,disney_free_cash_flow,tree_route,0.0,0.0,0.0,0.0,,0000 0003 0005,How did operating cash flow compare with capital spending in Q1 fiscal 2025?
+7,disney_free_cash_flow,ppr_graph,0.25,0.2,0.2,0.15101961822780524,0038,0005 0006 0003 0004 0038,How did operating cash flow compare with capital spending in Q1 fiscal 2025?
+8,disney_free_cash_flow,tree_route,0.25,0.2,1.0,0.3903800499921017,0033,0033,What caused the difference between cash provided by operations and free cash flow?
+8,disney_free_cash_flow,ppr_graph,0.5,0.4,1.0,0.5855700749881525,0038 0028,0038 0037 0028 0035 0036,What caused the difference between cash provided by operations and free cash flow?
+9,disney_free_cash_flow,tree_route,0.25,0.2,1.0,0.3903800499921017,0033,0033,Where does the report reconcile operating cash flow to free cash flow?
+9,disney_free_cash_flow,ppr_graph,0.5,0.4,1.0,0.5413996682199069,0038 0028,0038 0037 0035 0036 0028,Where does the report reconcile operating cash flow to free cash flow?
+10,disney_free_cash_flow,tree_route,0.25,0.2,1.0,0.3903800499921017,0033,0033,What evidence explains the $147 million decrease in free cash flow?
+10,disney_free_cash_flow,ppr_graph,0.5,0.4,1.0,0.5413996682199069,0038 0028,0038 0037 0035 0036 0028,What evidence explains the $147 million decrease in free cash flow?
+11,reg_bi_obligations,tree_route,0.0,0.0,0.0,0.0,,0007 0008,What obligations must broker-dealers satisfy under Regulation Best Interest?
+11,reg_bi_obligations,ppr_graph,0.2,0.2,1.0,0.3391602052736161,0018,0018 0007 0009 0057 0060,What obligations must broker-dealers satisfy under Regulation Best Interest?
+12,reg_bi_obligations,tree_route,0.4,0.4,0.5,0.38356636737133565,0018 0021,0007 0018 0021,What are the main components of Regulation Best Interest?
+12,reg_bi_obligations,ppr_graph,0.2,0.2,1.0,0.3391602052736161,0018,0018 0009 0007 0012 0008,What are the main components of Regulation Best Interest?
+13,reg_bi_obligations,tree_route,0.0,0.0,0.0,0.0,,0000,"How do the disclosure, care, conflict, and recordkeeping obligations work together?"
+13,reg_bi_obligations,ppr_graph,0.0,0.0,0.0,0.0,,0074 0076 0063 0073 0062,"How do the disclosure, care, conflict, and recordkeeping obligations work together?"
+14,reg_bi_obligations,tree_route,0.4,0.4,0.5,0.38356636737133565,0018 0021,0007 0018 0021,Which sections define the broker-dealer obligations under Regulation Best Interest?
+14,reg_bi_obligations,ppr_graph,0.4,0.4,1.0,0.48522855511632257,0018 0021,0018 0007 0009 0021 0008,Which sections define the broker-dealer obligations under Regulation Best Interest?
+15,reg_bi_obligations,tree_route,0.0,0.0,0.0,0.0,,0000,What duties apply when a broker-dealer makes a recommendation to a retail customer?
+15,reg_bi_obligations,ppr_graph,0.0,0.0,0.0,0.0,,0014 0016 0012 0042 0015,What duties apply when a broker-dealer makes a recommendation to a retail customer?
+16,reg_bi_obligations,tree_route,0.4,0.4,0.5,0.38356636737133565,0018 0019,0007 0018 0019,What does Regulation Best Interest require beyond disclosure alone?
+16,reg_bi_obligations,ppr_graph,0.2,0.2,1.0,0.3391602052736161,0018,0018 0007 0009 0008 0040,What does Regulation Best Interest require beyond disclosure alone?
+17,reg_bi_obligations,tree_route,0.0,0.0,0.0,0.0,,0007 0009 0011,How does the proposed rule structure its best interest obligations?
+17,reg_bi_obligations,ppr_graph,0.4,0.4,0.25,0.27727342735504823,0018 0021,0009 0072 0056 0018 0021,How does the proposed rule structure its best interest obligations?
+18,reg_bi_obligations,tree_route,0.0,0.0,0.0,0.0,,0000,Which obligations are imposed on broker-dealers and associated persons?
+18,reg_bi_obligations,ppr_graph,0.0,0.0,0.0,0.0,,0058 0057 0056 0059 0063,Which obligations are imposed on broker-dealers and associated persons?
+19,reg_bi_obligations,tree_route,0.4,0.4,0.5,0.38356636737133565,0018 0021,0007 0018 0021,What evidence explains the components of the best interest obligation?
+19,reg_bi_obligations,ppr_graph,0.6,0.6,1.0,0.6164336326286644,0018 0020 0019,0018 0012 0009 0020 0019,What evidence explains the components of the best interest obligation?
+20,reg_bi_obligations,tree_route,0.0,0.0,0.0,0.0,,0083,"Where does the proposal describe disclosure, care, conflicts, and record retention?"
+20,reg_bi_obligations,ppr_graph,0.6,0.6,1.0,0.6843515475204855,0022 0020 0019,0022 0020 0062 0061 0019,"Where does the proposal describe disclosure, care, conflicts, and record retention?"
+21,reg_bi_conflicts,tree_route,0.0,0.0,0.0,0.0,,0007 0008,How must broker-dealers handle material conflicts of interest and financial incentives?
+21,reg_bi_conflicts,ppr_graph,0.625,1.0,1.0,1.0,0045 0046 0047 0042 0044,0045 0046 0047 0042 0044,How must broker-dealers handle material conflicts of interest and financial incentives?
+22,reg_bi_conflicts,tree_route,0.0,0.0,0.0,0.0,,0001 0006,What policies must broker-dealers maintain for conflicts caused by financial incentives?
+22,reg_bi_conflicts,ppr_graph,0.625,1.0,1.0,1.0,0045 0042 0046 0047 0044,0045 0042 0046 0047 0044,What policies must broker-dealers maintain for conflicts caused by financial incentives?
+23,reg_bi_conflicts,tree_route,0.0,0.0,0.0,0.0,,0068 0077,"When must conflicts be disclosed, mitigated, or eliminated?"
+23,reg_bi_conflicts,ppr_graph,0.625,1.0,1.0,1.0,0042 0044 0043 0046 0045,0042 0044 0043 0046 0045,"When must conflicts be disclosed, mitigated, or eliminated?"
+24,reg_bi_conflicts,tree_route,0.125,0.2,0.3333333333333333,0.16958010263680806,0021,0007 0018 0021,How does Regulation Best Interest treat material conflicts associated with recommendations?
+24,reg_bi_conflicts,ppr_graph,0.625,1.0,1.0,1.0,0044 0043 0042 0045 0047,0044 0043 0042 0045 0047,How does Regulation Best Interest treat material conflicts associated with recommendations?
+25,reg_bi_conflicts,tree_route,0.0,0.0,0.0,0.0,,0001 0002 0003,What is required for conflicts arising from compensation or other financial incentives?
+25,reg_bi_conflicts,ppr_graph,0.625,1.0,1.0,1.0,0045 0046 0047 0042 0044,0045 0046 0047 0042 0044,What is required for conflicts arising from compensation or other financial incentives?
+26,reg_bi_conflicts,tree_route,0.0,0.0,0.0,0.0,,0083,"Which sections explain conflict identification, disclosure, mitigation, and elimination?"
+26,reg_bi_conflicts,ppr_graph,0.25,0.4,1.0,0.5087403079104241,0021 0060,0021 0061 0060 0074 0019,"Which sections explain conflict identification, disclosure, mitigation, and elimination?"
+27,reg_bi_conflicts,tree_route,0.0,0.0,0.0,0.0,,0007 0008,How are financial incentive conflicts different from other material conflicts?
+27,reg_bi_conflicts,ppr_graph,0.625,1.0,1.0,1.0,0045 0046 0042 0043 0044,0045 0046 0042 0043 0044,How are financial incentive conflicts different from other material conflicts?
+28,reg_bi_conflicts,tree_route,0.0,0.0,0.0,0.0,,0007 0008,What evidence describes the written policies and procedures for conflicts of interest?
+28,reg_bi_conflicts,ppr_graph,0.625,1.0,1.0,1.0,0042 0045 0044 0043 0047,0042 0045 0044 0043 0047,What evidence describes the written policies and procedures for conflicts of interest?
+29,reg_bi_conflicts,tree_route,0.125,0.2,0.3333333333333333,0.16958010263680806,0060,0055 0059 0060,What obligations apply to conflicts tied to a securities recommendation?
+29,reg_bi_conflicts,ppr_graph,0.5,0.8,1.0,0.8539316501572937,0042 0043 0044 0045,0042 0043 0044 0014 0045,What obligations apply to conflicts tied to a securities recommendation?
+30,reg_bi_conflicts,tree_route,0.0,0.0,0.0,0.0,,0083,Where does the rule discuss mitigating or eliminating financial incentive conflicts?
+30,reg_bi_conflicts,ppr_graph,0.625,1.0,1.0,1.0,0045 0046 0047 0042 0044,0045 0046 0047 0042 0044,Where does the rule discuss mitigating or eliminating financial incentive conflicts?
+31,stress_test_disney,tree_route,0.25,0.2,1.0,0.3903800499921017,0033,0033,Why did Disney's free cash flow change?
+31,stress_test_disney,ppr_graph,0.5,0.4,1.0,0.5413996682199069,0038 0028,0038 0037 0035 0036 0028,Why did Disney's free cash flow change?
+32,stress_test_disney,tree_route,0.25,0.2,1.0,0.3903800499921017,0033,0033,How do operating cash flow and capital expenditures together explain free cash flow?
+32,stress_test_disney,ppr_graph,0.75,0.6,1.0,0.7365896932159578,0038 0029 0028,0038 0037 0029 0035 0028,How do operating cash flow and capital expenditures together explain free cash flow?
+33,stress_test_disney,tree_route,0.25,0.2,1.0,0.3903800499921017,0033,0033,Which pages support the free cash flow reconciliation?
+33,stress_test_disney,ppr_graph,0.5,0.4,1.0,0.5413996682199069,0038 0028,0038 0037 0035 0036 0028,Which pages support the free cash flow reconciliation?
+34,stress_test_disney,tree_route,0.25,0.2,1.0,0.3903800499921017,0033,0033,What financial information explains Disney's cash generation and spending?
+34,stress_test_disney,ppr_graph,0.5,0.4,0.5,0.4144299250118475,0038 0028,0021 0038 0035 0028 0037,What financial information explains Disney's cash generation and spending?
+35,stress_test_disney,tree_route,0.25,0.2,1.0,0.3903800499921017,0033,0033,Why did higher operating cash not translate into higher free cash flow?
+35,stress_test_disney,ppr_graph,0.5,0.4,1.0,0.5585075862632192,0038 0028,0038 0037 0035 0028 0036,Why did higher operating cash not translate into higher free cash flow?
