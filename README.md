@@ -1,295 +1,252 @@
-<div align="center">
-  
-<a href="https://vectify.ai/pageindex" target="_blank">
-  <img src="https://github.com/user-attachments/assets/46201e72-675b-43bc-bfbd-081cc6b65a1d" alt="PageIndex Banner" />
-</a>
+# PageRankRAG
 
-<br/>
-<br/>
+PageRankRAG is a graph-based retrieval extension for [VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex). It keeps the original PageIndex tree construction and tree-search workflow intact, then adds an optional GraphRAG layer:
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/14736" target="_blank"><img src="https://trendshift.io/api/badge/repositories/14736" alt="VectifyAI%2FPageIndex | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
-</p>
+```text
+PDF / Markdown
+-> PageIndex tree
+-> DocumentGraph
+-> query-conditioned seed nodes
+-> Personalized PageRank
+-> evidence-aware reranking
+-> context bundle for QA
+```
 
-# PageIndex: Vectorless, Reasoning-based RAG
+The goal is to reduce local routing failures in long-document RAG. A pure tree route can miss evidence when an early high-level branch is selected incorrectly. PageRankRAG converts the PageIndex tree into a heterogeneous document graph and propagates query relevance across parent-child, sibling, page-adjacent, and summary-detail edges.
 
-<p align="center"><b>Reasoning-based RAG&nbsp; ◦ &nbsp;No Vector DB&nbsp; ◦ &nbsp;No Chunking&nbsp; ◦ &nbsp;Human-like Retrieval</b></p>
+This repository is an extension of the MIT-licensed PageIndex project, not a replacement. Existing PageIndex APIs, scripts, examples, and notebooks remain compatible.
 
-<h4 align="center">
-  <a href="https://vectify.ai">🌐 Homepage</a>&nbsp; • &nbsp;
-  <a href="https://chat.pageindex.ai">🖥️ Chat Platform</a>&nbsp; • &nbsp;
-  <a href="https://pageindex.ai/developer">🔌 MCP & API</a>&nbsp; • &nbsp;
-  <a href="https://docs.pageindex.ai">📖 Docs</a>&nbsp; • &nbsp;
-  <a href="https://discord.com/invite/VuXuf29EUj">💬 Discord</a>&nbsp; • &nbsp;
-  <a href="https://ii2abc2jejf.typeform.com/to/tK3AXl8T">✉️ Contact</a>&nbsp;
-</h4>
-  
-</div>
+## What This Adds
 
+- `pageindex.graph`: graph retrieval extension layer.
+- `DocumentGraphBuilder`: converts PageIndex-compatible trees into document graphs.
+- `personalized_pagerank`: pure-Python Personalized PageRank with no mandatory NetworkX dependency.
+- `GraphRetriever`: seed selection, PPR propagation, reranking, and context construction.
+- `EvidenceAwareContextBuilder`: context bundle with citations and debug metadata.
+- FinanceBench retrieval and QA experiments comparing `tree_route` vs `ppr_graph`.
+- Runnable demos and visualizations for the difference between tree routing and PPR graph retrieval.
 
-<details open>
-<summary><h2>📢 Updates</h2></summary>
+## Installation
 
-- 🔥 [**Agentic Vectorless RAG**](https://github.com/VectifyAI/PageIndex/blob/main/examples/agentic_vectorless_rag_demo.py) with PageIndex — A simple *agentic, vectorless RAG* [example](https://github.com/VectifyAI/PageIndex/blob/main/examples/agentic_vectorless_rag_demo.py) with self-hosted PageIndex, using OpenAI Agents SDK.
-- [**Scale PageIndex to Millions of Documents**](https://pageindex.ai/blog/pageindex-filesystem) — The *PageIndex File System* is a file-level tree layer that lets PageIndex reason over an entire corpus, not just a single document, enabling massive-scale document search.
-- [PageIndex Chat](https://chat.pageindex.ai) — Human-like document analysis agent [platform](https://chat.pageindex.ai) for professional long documents. Also available via [MCP](https://pageindex.ai/developer) or [API](https://pageindex.ai/developer).
-- [PageIndex Framework](https://pageindex.ai/blog/pageindex-intro) — Deep dive into PageIndex: an *agentic, in-context tree index* that enables LLMs to perform *reasoning-based, human-like retrieval* over long documents.
+```bash
+pip install -r requirements.txt
+```
 
- <!-- **🧪 Cookbooks:**
-- [Vectorless RAG](https://docs.pageindex.ai/cookbook/vectorless-rag-pageindex): A minimal, hands-on example of reasoning-based RAG using PageIndex. No vectors, no chunking, and human-like retrieval.
-- [Vision-based Vectorless RAG](https://docs.pageindex.ai/cookbook/vision-rag-pageindex): OCR-free, vision-only RAG with PageIndex's reasoning-native retrieval workflow that works directly over PDF page images. -->
+The graph retrieval layer does not require an LLM, vector database, or external API. The original PageIndex tree construction may require LLM credentials depending on which PageIndex workflow you run.
 
-</details>
+Optional GPT-backed FinanceBench QA uses the OpenAI Responses API:
 
----
+```bash
+export OPENAI_API_KEY="..."
+```
 
-# 📑 Introduction to PageIndex
+Do not commit API keys to this repository.
 
-Are you frustrated with vector database retrieval accuracy for long professional documents? Traditional vector-based RAG relies on semantic *similarity* rather than true *relevance*. But **similarity ≠ relevance** — what we truly need in retrieval is **relevance**, and that requires **reasoning**. When working with professional documents that demand domain expertise and multi-step reasoning, similarity search often falls short.
+## Quick Start: PPR Retrieval From an Existing PageIndex Tree
 
-Inspired by AlphaGo, we propose **[PageIndex](https://vectify.ai/pageindex)** — a **vectorless**, **reasoning-based RAG** system that builds a **hierarchical tree index** from long documents and uses LLMs to **reason** *over that index* for **agentic, context-aware retrieval**.
-It simulates how *human experts* navigate and extract knowledge from complex documents through *tree search*, enabling LLMs to *think* and *reason* their way to the most relevant document sections. PageIndex performs retrieval in two steps:
+```python
+from pageindex.graph import GraphRetriever
 
-1. Generate a “Table-of-Contents” **tree structure index** of documents
-2. Perform reasoning-based retrieval through **tree search**
-
-<div align="center">
-  <a href="https://pageindex.ai/blog/pageindex-intro" target="_blank" title="The PageIndex Framework">
-    <img src="https://docs.pageindex.ai/images/cookbook/vectorless-rag.png" width="70%">
-  </a>
-</div>
-
-### 🎯 Core Features
-
-Compared to traditional vector-based RAG, **PageIndex** features:
-- **No Vector DB**: Uses document structure and LLM reasoning for retrieval, instead of vector similarity search.
-- **No Chunking**: Documents are organized into natural sections, not artificial chunks.
-- **Human-like Retrieval**: Simulates how human experts navigate and extract knowledge from complex documents.
-- **Better Explainability and Traceability**: Retrieval is based on reasoning — traceable and interpretable, with page and section references. No more opaque, approximate vector search (“vibe retrieval”).
-
-PageIndex powers a reasoning-based RAG system that achieved **state-of-the-art** [98.7% accuracy](https://github.com/VectifyAI/Mafin2.5-FinanceBench) on FinanceBench, demonstrating superior performance over vector-based RAG solutions in professional document analysis. See our [blog post](https://vectify.ai/blog/Mafin2.5) for details.
-
-### 📍 Explore PageIndex
-
-To learn more, please see a detailed introduction to the [PageIndex framework](https://pageindex.ai/blog/pageindex-intro). Check out this GitHub repo for open-source code, and the [cookbooks](https://docs.pageindex.ai/cookbook), [tutorials](https://docs.pageindex.ai/tutorials), and [blog](https://pageindex.ai/blog) for additional usage guides and examples.
-
-The PageIndex service is available as a ChatGPT-style [chat platform](https://chat.pageindex.ai), or can be integrated via [MCP](https://pageindex.ai/developer) or [API](https://pageindex.ai/developer).
-
-### 🛠️ Deployment Options
-- Self-host — run locally with this open-source repo (using standard PDF parsing).
-- Cloud Service — production-grade pipeline with enhanced OCR, tree building, and retrieval for best results. Try instantly with our [Chat Platform](https://chat.pageindex.ai/), or integrate via [MCP](https://pageindex.ai/developer) or [API](https://pageindex.ai/developer).
-- _Enterprise_ — private or on-prem deployment. [Contact us](https://ii2abc2jejf.typeform.com/to/tK3AXl8T) or [book a demo](https://calendly.com/pageindex/meet) for more details.
-
-### 🧪 Quick Hands-on
-
-- 🔥 [**Agentic Vectorless RAG**](examples/agentic_vectorless_rag_demo.py) (**latest**) — a simple but complete **agentic vectorless RAG** [example](https://github.com/VectifyAI/PageIndex/blob/main/examples/agentic_vectorless_rag_demo.py) with *self-hosted* PageIndex, using OpenAI Agents SDK.
-- Try the [Vectorless RAG](https://github.com/VectifyAI/PageIndex/blob/main/cookbook/pageindex_RAG_simple.ipynb) notebook — a *minimal*, hands-on example of reasoning-based RAG using PageIndex.
-- Check out [Vision-based Vectorless RAG](https://github.com/VectifyAI/PageIndex/blob/main/cookbook/vision_RAG_pageindex.ipynb) — no OCR; a minimal, vision-based & reasoning-native RAG pipeline that works directly over page images.
-  
-<div align="center">
-  <a href="https://github.com/VectifyAI/PageIndex/blob/main/examples/agentic_vectorless_rag_demo.py" target="_blank" rel="noopener">
-    <img src="https://img.shields.io/badge/View_on_GitHub-Agentic_Vectorless_RAG-blue?style=for-the-badge&logo=github" alt="View on GitHub: Agentic Vectorless RAG" />
-  </a>
-  <br/>
-  <a href="https://colab.research.google.com/github/VectifyAI/PageIndex/blob/main/cookbook/pageindex_RAG_simple.ipynb" target="_blank" rel="noopener">
-    <img src="https://img.shields.io/badge/Open_In_Colab-Vectorless_RAG-orange?style=for-the-badge&logo=googlecolab" alt="Open in Colab: Vectorless RAG" />
-  </a>
-  &nbsp;&nbsp;
-  <a href="https://colab.research.google.com/github/VectifyAI/PageIndex/blob/main/cookbook/vision_RAG_pageindex.ipynb" target="_blank" rel="noopener">
-    <img src="https://img.shields.io/badge/Open_In_Colab-Vision_RAG-orange?style=for-the-badge&logo=googlecolab" alt="Open in Colab: Vision RAG" />
-  </a>
-</div>
-
----
-
-# 🌲 PageIndex Tree Structure
-
-PageIndex can transform lengthy PDF documents into a semantic **tree structure**, similar to a _"table of contents"_ but optimized for use with Large Language Models (LLMs). It's ideal for: financial reports, regulatory filings, academic textbooks, legal or technical manuals, and any document that exceeds LLM context limits.
-
-Below is an example PageIndex tree structure. Also see more example [documents](https://github.com/VectifyAI/PageIndex/tree/main/examples/documents) and generated [tree structures](https://github.com/VectifyAI/PageIndex/tree/main/examples/documents/results).
-
-```jsonc
-...
-{
-  "title": "Financial Stability",
-  "node_id": "0006",
-  "start_index": 21,
-  "end_index": 22,
-  "summary": "The Federal Reserve ...",
-  "nodes": [
-    {
-      "title": "Monitoring Financial Vulnerabilities",
-      "node_id": "0007",
-      "start_index": 22,
-      "end_index": 28,
-      "summary": "The Federal Reserve's monitoring ..."
-    },
-    {
-      "title": "Domestic and International Cooperation and Coordination",
-      "node_id": "0008",
-      "start_index": 28,
-      "end_index": 31,
-      "summary": "In 2023, the Federal Reserve collaborated ..."
-    }
-  ]
+pageindex_tree = {
+    "node_id": "root",
+    "title": "Annual Report",
+    "summary": "Company annual report covering business, risk, financials, and cash flow.",
+    "nodes": [
+        {
+            "node_id": "financials",
+            "title": "Management Discussion and Financial Results",
+            "summary": "Discussion of revenue, expenses, margins, operating income and cash flow.",
+            "nodes": [
+                {
+                    "node_id": "cash_flow",
+                    "title": "Operating Cash Flow",
+                    "summary": "Operating cash flow declined due to higher inventory and accounts receivable.",
+                    "start_index": 55,
+                    "end_index": 58,
+                    "text": "Net cash provided by operating activities decreased primarily due to working capital changes, including higher inventory and accounts receivable.",
+                },
+                {
+                    "node_id": "working_capital",
+                    "title": "Working Capital",
+                    "summary": "Working capital increased because of inventory build and delayed customer payments.",
+                    "start_index": 59,
+                    "end_index": 62,
+                    "text": "The increase in working capital reflected inventory purchases and slower collections from customers.",
+                },
+            ],
+        }
+    ],
 }
-...
+
+retriever = GraphRetriever(pageindex_tree, retrieve_top_k=5)
+bundle = retriever.retrieve("What caused the decline in operating cash flow?")
+
+print(bundle.context_text)
+print(bundle.citations)
+print(bundle.debug["graph_stats"])
 ```
 
-You can generate the PageIndex tree structure with this open-source repo; or use our [API](https://pageindex.ai/developer) for higher-quality results powered by our enhanced OCR and tree building pipeline.
+A convenience function is also available:
 
----
+```python
+from pageindex.graph_retrieve import retrieve_with_ppr
 
-# ⚙️ Package Usage
+bundle = retrieve_with_ppr(pageindex_tree, "What caused the decline in operating cash flow?")
+```
 
-> **Note:** This open-source package uses standard Python PDF parsing. For use cases with complex PDFs, our [Cloud Service](https://pageindex.ai/developer) provides significantly better results with enhanced OCR, tree building, and retrieval. Available via [MCP](https://pageindex.ai/developer) or [API](https://pageindex.ai/developer).
+## Core Modules
 
-You can follow these steps to generate a PageIndex tree from a PDF document.
+```text
+pageindex/graph/
+  schema.py             # DocumentNode, DocumentEdge, RetrievalResult, ContextBundle
+  graph_builder.py      # PageIndex tree -> DocumentGraph
+  pagerank.py           # Personalized PageRank and helpers
+  scoring.py            # lexical seeds, structural score, evidence score
+  graph_retriever.py    # end-to-end graph retriever
+  context_builder.py    # evidence-aware context construction
+  debug.py              # graph stats and debug helpers
+```
 
-### 1. Install dependencies
+## Examples
+
+Build a graph from an existing PageIndex tree JSON:
 
 ```bash
-pip3 install --upgrade -r requirements.txt
+python examples/build_graph_from_pageindex.py \
+  --tree_path ./output/pageindex_tree.json \
+  --save_graph ./output/document_graph.json
 ```
 
-### 2. Set your LLM API key
-
-Create a `.env` file in the root directory with your LLM API key, with multi-LLM support via [LiteLLM](https://docs.litellm.ai/docs/providers):
+Run PPR retrieval over an existing tree JSON:
 
 ```bash
-OPENAI_API_KEY=your_openai_key_here
+python examples/rag_with_ppr.py \
+  --tree_path ./output/pageindex_tree.json \
+  --query "What are the main reasons for operating cash flow decline?" \
+  --top_k 8 \
+  --show_debug
 ```
 
-### 3. Generate PageIndex structure for your PDF
+Compare tree route vs PPR on a synthetic long-document finance case:
 
 ```bash
-python3 run_pageindex.py --pdf_path /path/to/your/document.pdf
+python examples/expanded_query_comparison.py
+python examples/realistic_retrieval_experiment.py
 ```
 
-<details>
-<summary>Optional parameters</summary>
-<br>
-You can customize the processing with additional optional arguments:
-
-```
---model                 LLM model to use (default: gpt-4o-2024-11-20)
---toc-check-pages       Pages to check for table of contents (default: 20)
---max-pages-per-node    Max pages per node (default: 10)
---max-tokens-per-node   Max tokens per node (default: 20000)
---if-add-node-id        Add node ID (yes/no, default: yes)
---if-add-node-summary   Add node summary (yes/no, default: yes)
---if-add-doc-description Add doc description (yes/no, default: yes)
-```
-</details>
-
-<details>
-<summary>Markdown support</summary>
-<br>
-We also provide markdown support for PageIndex. You can use the `--md_path` flag to generate a tree structure for a markdown file.
+Generate graph visualizations:
 
 ```bash
-python3 run_pageindex.py --md_path /path/to/your/document.md
+python examples/visualize_ppr_vs_tree_route.py
+python examples/visualize_retrieval_experiment.py
 ```
 
-> Note: in this mode, we use "#" to determine node headings and their levels. For example, "##" is level 2, "###" is level 3, etc. Make sure your markdown file is formatted correctly. If your Markdown file was converted from a PDF or HTML, we don't recommend using this mode, since most existing conversion tools cannot preserve the original hierarchy. Instead, use our [PageIndex OCR](https://pageindex.ai/blog/ocr), which is designed to preserve the original hierarchy, to convert the PDF to a markdown file and then use this mode.
-</details>
+## FinanceBench Experiments
 
-## Agentic Vectorless RAG: An Example
+The repository includes a local FinanceBench evaluation harness and result artifacts. See [experiment.md](experiment.md) for the complete report.
 
-For a simple, end-to-end _**agentic vectorless RAG**_ example using PageIndex with OpenAI Agents SDK, see [`examples/agentic_vectorless_rag_demo.py`](examples/agentic_vectorless_rag_demo.py).
+### Retrieval-Only Results
+
+Full 150-case FinanceBench annotation-derived evaluation, `top_k=5`:
+
+| Method | n | Recall | Precision | MRR | nDCG |
+|---|---:|---:|---:|---:|---:|
+| `ppr_graph` | 150 | 0.968 | 0.241 | 0.786 | 0.826 |
+| `tree_route` | 150 | 0.602 | 0.139 | 0.693 | 0.623 |
+
+Nontrivial 57-case subset, `top_k=5`:
+
+| Method | n | Recall | Precision | MRR | nDCG |
+|---|---:|---:|---:|---:|---:|
+| `ppr_graph` | 57 | 0.915 | 0.239 | 0.610 | 0.670 |
+| `tree_route` | 57 | 0.357 | 0.084 | 0.421 | 0.371 |
+
+### GPT QA Results
+
+Full 150-case FinanceBench evaluation with `gpt-4o-mini`:
+
+| Method | n | AnswerAcc | OracleSupport | TokenF1 |
+|---|---:|---:|---:|---:|
+| `ppr_graph` | 150 | 0.353 | 0.513 | 0.198 |
+| `tree_route` | 150 | 0.353 | 0.453 | 0.198 |
+
+Interpretation: PPR improves evidence coverage, especially for domain-relevant and novel-generated questions. In this experiment, final answer accuracy is still tied because answer synthesis, numeric normalization, and table-aware reasoning remain bottlenecks.
+
+## Reproduce FinanceBench Experiments
+
+Retrieval-only full run:
 
 ```bash
-# Install optional dependency
-pip3 install openai-agents
-
-# Run the demo
-python3 examples/agentic_vectorless_rag_demo.py
+python examples/financebench_retrieval_eval.py \
+  --min_doc_evidence 1 \
+  --top_k 5 \
+  --output_csv examples/outputs/financebench_retrieval_eval_top5_all150.csv
 ```
 
-<!--
-# ☁️ Improved Tree Generation with PageIndex OCR
+Local no-API QA:
 
-This repo is designed for generating PageIndex tree structure for simple PDFs, but many real-world use cases involve complex PDFs that are hard to parse by classic Python tools. However, extracting high-quality text from PDF documents remains a non-trivial challenge. Most OCR tools only extract page-level content, losing the broader document context and hierarchy.
-
-To address this, we introduced PageIndex OCR — the first long-context OCR model designed to preserve the global structure of documents. PageIndex OCR significantly outperforms other leading OCR tools, such as those from Mistral and Contextual AI, in recognizing true hierarchy and semantic relationships across document pages.
-
-- Experience next-level OCR quality with PageIndex OCR at our [Dashboard](https://dash.pageindex.ai/).
-- Integrate PageIndex OCR seamlessly into your stack via our [API](https://docs.pageindex.ai/quickstart).
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/eb35d8ae-865c-4e60-a33b-ebbd00c41732" width="80%">
-</p>
--->
-
----
-
-# 📈 Case Study: PageIndex Leads Finance QA Benchmark
-
-[Mafin 2.5](https://vectify.ai/mafin) is a reasoning-based RAG system for financial document analysis, powered by **PageIndex**. It achieved a state-of-the-art [**98.7% accuracy**](https://vectify.ai/blog/Mafin2.5) on the [FinanceBench](https://arxiv.org/abs/2311.11944) benchmark, significantly outperforming traditional vector-based RAG systems.
-
-PageIndex's hierarchical indexing and reasoning-driven retrieval enable precise navigation and extraction of relevant context from complex financial reports, such as SEC filings and earnings disclosures.
-
-Explore the full [benchmark results](https://github.com/VectifyAI/Mafin2.5-FinanceBench) and our [blog post](https://vectify.ai/blog/Mafin2.5) for detailed comparisons and performance metrics.
-
-<div align="center">
-  <a href="https://github.com/VectifyAI/Mafin2.5-FinanceBench">
-    <img src="https://github.com/user-attachments/assets/571aa074-d803-43c7-80c4-a04254b782a3" width="70%">
-  </a>
-</div>
-
----
-
-# 🧭 Resources
-
-* 📝 [Blog](https://pageindex.ai/blog): technical articles, research insights, and product updates.
-* 🔧 [Developer](https://pageindex.ai/developer): MCP setup, API docs, and integration guides.
-* 🧪 [Cookbooks](https://docs.pageindex.ai/cookbook): hands-on, runnable examples and advanced use cases.
-* 📖 [Tutorials](https://docs.pageindex.ai/tutorials): practical guides and strategies, including *Document Search* and *Tree Search*.
-
----
-
-# ⭐ Support Us
-
-Leave us a star 🌟 if you like our project. Thank you!  
-
-<p>
-  <img src="https://github.com/user-attachments/assets/eae4ff38-48ae-4a7c-b19f-eab81201d794" width="80%">
-</p>
-
-Please cite this work as:
-```
-Mingtian Zhang, Yu Tang and PageIndex Team,
-"PageIndex: Next-Generation Vectorless, Reasoning-based RAG",
-PageIndex Blog, Sep 2025.
+```bash
+python examples/financebench_qa_eval.py \
+  --generator extractive \
+  --top_k 5 \
+  --min_doc_evidence 1 \
+  --output_csv examples/outputs/financebench_qa_eval_top5_all150.csv
 ```
 
-<details>
-<summary>Or use the BibTeX citation.</summary>
+OpenAI-backed QA:
 
-```bibtex
-@article{zhang2025pageindex,
-  author = {Mingtian Zhang and Yu Tang and PageIndex Team},
-  title = {PageIndex: Next-Generation Vectorless, Reasoning-based RAG},
-  journal = {PageIndex Blog},
-  year = {2025},
-  month = {September},
-  note = {https://pageindex.ai/blog/pageindex-intro},
-}
+```bash
+export OPENAI_API_KEY="..."
+
+python examples/financebench_qa_eval.py \
+  --generator openai \
+  --model gpt-4o-mini \
+  --top_k 5 \
+  --min_doc_evidence 1 \
+  --openai_batch_size 10 \
+  --max_context_chars 10000 \
+  --output_csv examples/outputs/financebench_qa_eval_openai_top5_all150.csv \
+  --api_sleep 1
 ```
-</details>
 
+## Tests
 
-### Connect with Us
+```bash
+python -m pytest -q
+```
 
-<div align="center">
+Current local verification:
 
-[![Twitter](https://img.shields.io/badge/Twitter-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/PageIndexAI)&ensp;
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/company/vectify-ai/)&ensp;
-[![Discord](https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/invite/VuXuf29EUj)&ensp;
-[![Contact Us](https://img.shields.io/badge/Contact_Us-3B82F6?style=for-the-badge&logo=envelope&logoColor=white)](https://ii2abc2jejf.typeform.com/to/tK3AXl8T)
+```text
+17 passed
+```
 
-</div>
+## Relationship to PageIndex
 
----
+PageRankRAG is built on top of PageIndex. It preserves the original tree-building logic and adds an optional graph retrieval path. Use the original PageIndex workflow to produce trees from PDFs or Markdown, then pass the generated tree to the graph retriever.
 
-© 2026 [Vectify AI](https://vectify.ai)
+Original PageIndex project:
+
+- Repository: [VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex)
+- License: MIT
+
+## Limitations
+
+- Current seed selection is lexical, not embedding-based or LLM-assisted.
+- FinanceBench experiments use annotation-derived PageIndex-compatible evidence trees, not full PDF-derived trees.
+- Reference, entity co-occurrence, and table-text graph edges are extension points; initial implementation is intentionally lightweight.
+- Metrics-generated FinanceBench questions need table-aware extraction, unit normalization, and calculator support.
+- GPT QA results depend on prompt style, model choice, and evaluator tolerance.
+
+## Future Work
+
+- LLM-assisted seed selection.
+- Cross-reference extraction.
+- Table-text linking edges.
+- Numeric-tolerant evaluation for units, percentages, and rounding.
+- Structured answer generation with supporting node IDs and calculations.
+- Full PDF-derived PageIndex tree evaluation on FinanceBench and MultiHop-RAG.
+
+## License
+
+This repository preserves the MIT License from the original PageIndex project. See [LICENSE](LICENSE).
