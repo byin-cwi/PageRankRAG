@@ -1,0 +1,17 @@
+financebench_id,doc_name,company,question_type,question_reasoning,method,top_k,retrieved_nodes,answer_match,oracle_support,token_f1,generated_answer,gold_answer,question
+financebench_id_00499,3M_2022_10K,3M,domain-relevant,Logical reasoning (based on numerical reasoning),tree_route,5,ev_financebench_id_01865_0,0,0,0.0,Yes.,"No, the company is managing its CAPEX and Fixed Assets pretty efficiently, which is evident from below key metrics:
+CAPEX/Revenue Ratio: 5.1%
+Fixed assets/Total Assets: 20%
+Return on Assets= 12.4%",Is 3M a capital-intensive business based on FY2022 data?
+financebench_id_00499,3M_2022_10K,3M,domain-relevant,Logical reasoning (based on numerical reasoning),ppr_graph,5,ev_financebench_id_00499_2 ev_financebench_id_01865_0 ev_financebench_id_00499_1 ev_financebench_id_00499_0 ev_financebench_id_01226_0,0,0,0.0,Yes.,"No, the company is managing its CAPEX and Fixed Assets pretty efficiently, which is evident from below key metrics:
+CAPEX/Revenue Ratio: 5.1%
+Fixed assets/Total Assets: 20%
+Return on Assets= 12.4%",Is 3M a capital-intensive business based on FY2022 data?
+financebench_id_01226,3M_2022_10K,3M,domain-relevant,Logical reasoning (based on numerical reasoning) OR Numerical reasoning OR Logical reasoning,tree_route,5,ev_financebench_id_00499_2,0,1,0.0,31,"Operating Margin for 3M in FY2022 has decreased by 1.7% primarily due to: 
+-Decrease in gross Margin
+-mostly one-off charges including Combat Arms Earplugs litigation, impairment related to exiting PFAS manufacturing, costs related to exiting Russia and divestiture-related restructuring
+charges","What drove operating margin change as of FY2022 for 3M? If operating margin is not a useful metric for a company like this, then please state that and explain why."
+financebench_id_01226,3M_2022_10K,3M,domain-relevant,Logical reasoning (based on numerical reasoning) OR Numerical reasoning OR Logical reasoning,ppr_graph,5,ev_financebench_id_00499_2 ev_financebench_id_00499_1 ev_financebench_id_01865_0 ev_financebench_id_00499_0 ev_financebench_id_01226_0,0,1,0.0,31,"Operating Margin for 3M in FY2022 has decreased by 1.7% primarily due to: 
+-Decrease in gross Margin
+-mostly one-off charges including Combat Arms Earplugs litigation, impairment related to exiting PFAS manufacturing, costs related to exiting Russia and divestiture-related restructuring
+charges","What drove operating margin change as of FY2022 for 3M? If operating margin is not a useful metric for a company like this, then please state that and explain why."

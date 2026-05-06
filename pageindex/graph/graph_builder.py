@@ -165,6 +165,11 @@ class DocumentGraphBuilder:
                 "children",
             }
         }
+        raw_metadata = metadata.pop("metadata", None)
+        if isinstance(raw_metadata, dict):
+            metadata.update(raw_metadata)
+        elif raw_metadata is not None:
+            metadata["raw_metadata"] = raw_metadata
         if "content" in raw_node and "text" not in raw_node:
             metadata["content_field_used_as_text"] = True
 
