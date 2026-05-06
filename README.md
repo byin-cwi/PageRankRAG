@@ -149,6 +149,57 @@ python examples/visualize_ppr_vs_tree_route.py
 python examples/visualize_retrieval_experiment.py
 ```
 
+## Demo: Did One Person Write Dream of the Red Chamber?
+
+中文名：**《红楼梦》作者一致性图检索实验**
+
+This demo uses PageRankRAG to analyze evidence for continuity and discontinuity between the first 80 chapters and the last 40 chapters of *Dream of the Red Chamber*. It builds a heterogeneous literary evidence graph with characters, events, themes, motifs, poems, prophecies, locations, and chapter nodes, then uses Personalized PageRank to retrieve cross-chapter evidence clusters.
+
+The demo is an evidence-retrieval demonstration, not a definitive scholarly conclusion about the authorship of *Dream of the Red Chamber*.
+
+Run PageRankRAG graph retrieval:
+
+```bash
+python demos/hongloumeng_authorship_demo.py \
+  --input 红楼梦.txt \
+  --output outputs/hongloumeng_authorship_report.md \
+  --json_output outputs/hongloumeng_authorship_report.json \
+  --top_k 12 \
+  --show_graph_stats
+```
+
+Run the PageIndex-style baseline on the same authorship-consistency task:
+
+```bash
+python demos/hongloumeng_pageindex_baseline_demo.py \
+  --input 红楼梦.txt \
+  --output outputs/hongloumeng_pageindex_baseline_report.md \
+  --json_output outputs/hongloumeng_pageindex_baseline_report.json \
+  --tree_output outputs/hongloumeng_pageindex_tree.json \
+  --top_k 12
+```
+
+Outputs include:
+
+- `outputs/hongloumeng_authorship_report.md`
+- `outputs/hongloumeng_authorship_report.json`
+- `outputs/hongloumeng_evidence_graph.json`
+- `outputs/hongloumeng_evidence_graph.html`
+- `outputs/hongloumeng_first80_last40_graph.html`
+- `outputs/hongloumeng_pageindex_baseline_report.md`
+- `outputs/hongloumeng_pageindex_baseline_report.json`
+- `outputs/hongloumeng_pageindex_tree.json`
+
+The PageIndex-style baseline builds a chapter tree and retrieves relevant chapters. PageRankRAG extends that tree into an evidence graph and retrieves cross-chapter evidence paths such as character -> motif -> event -> later chapter.
+
+The report contains five evidence clusters:
+
+1. 林黛玉人物弧线
+2. 宝黛钗关系结构
+3. 伏笔与判词回收
+4. 家族衰败主题
+5. 叙事与语言风格信号
+
 ## FinanceBench Experiments
 
 The repository includes a local FinanceBench evaluation harness and result artifacts. See [experiment.md](experiment.md) for the complete report.
