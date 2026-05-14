@@ -24,6 +24,33 @@ PageIndex 为长文档 RAG 提供了层级文档索引，但基于树的检索�
 
 PageIndex provides a hierarchical document index for long-document RAG, but tree-based retrieval may suffer from local routing errors and limited cross-branch evidence propagation. We extend the PageIndex tree into a heterogeneous document evidence graph and apply query-conditioned Personalized PageRank to propagate relevance across chapters, sections, entities, motifs, references, and events. This enables more robust evidence-chain retrieval for complex long-document QA.
 
+## Highlight: FinanceBench Results
+
+**PageRankRAG improves evidence retrieval coverage on FinanceBench.** See [experiment.md](experiment.md) for the full setup, result files, and interpretation.
+
+Full 150-case FinanceBench retrieval evaluation, `top_k=5`:
+
+| Method | Recall | Precision | MRR | nDCG |
+|---|---:|---:|---:|---:|
+| **`ppr_graph`** | **0.968** | **0.241** | **0.786** | **0.826** |
+| `tree_route` | 0.602 | 0.139 | 0.693 | 0.623 |
+
+Nontrivial 57-case subset, `top_k=5`:
+
+| Method | Recall | Precision | MRR | nDCG |
+|---|---:|---:|---:|---:|
+| **`ppr_graph`** | **0.915** | **0.239** | **0.610** | **0.670** |
+| `tree_route` | 0.357 | 0.084 | 0.421 | 0.371 |
+
+GPT-backed QA on the full 150-case set with `gpt-4o-mini`:
+
+| Method | AnswerAcc | OracleSupport | TokenF1 |
+|---|---:|---:|---:|
+| **`ppr_graph`** | 0.353 | **0.513** | 0.198 |
+| `tree_route` | 0.353 | 0.453 | 0.198 |
+
+Interpretation: PPR substantially improves evidence coverage and oracle support. Final answer accuracy remains limited by answer synthesis, numeric normalization, and table-aware reasoning.
+
 ## What This Adds
 
 - `pageindex.graph`: graph retrieval extension layer.
@@ -50,7 +77,7 @@ export OPENAI_API_KEY="..."
 
 Do not commit API keys to this repository.
 
-## Quick Start: PPR Retrieval From an Existing PageIndex Tree
+## Quick Start
 
 ```python
 from pageindex.graph import GraphRetriever
@@ -58,28 +85,21 @@ from pageindex.graph import GraphRetriever
 pageindex_tree = {
     "node_id": "root",
     "title": "Annual Report",
-    "summary": "Company annual report covering business, risk, financials, and cash flow.",
     "nodes": [
         {
             "node_id": "financials",
-            "title": "Management Discussion and Financial Results",
-            "summary": "Discussion of revenue, expenses, margins, operating income and cash flow.",
+            "title": "Financial Results",
             "nodes": [
                 {
                     "node_id": "cash_flow",
                     "title": "Operating Cash Flow",
-                    "summary": "Operating cash flow declined due to higher inventory and accounts receivable.",
-                    "start_index": 55,
-                    "end_index": 58,
-                    "text": "Net cash provided by operating activities decreased primarily due to working capital changes, including higher inventory and accounts receivable.",
+                    "summary": "Cash flow declined due to working capital changes.",
+                    "text": "Operating cash flow decreased because inventory and accounts receivable increased.",
                 },
                 {
                     "node_id": "working_capital",
                     "title": "Working Capital",
-                    "summary": "Working capital increased because of inventory build and delayed customer payments.",
-                    "start_index": 59,
-                    "end_index": 62,
-                    "text": "The increase in working capital reflected inventory purchases and slower collections from customers.",
+                    "text": "Working capital increased because of inventory purchases and slower customer collections.",
                 },
             ],
         }
@@ -104,16 +124,12 @@ bundle = retrieve_with_ppr(pageindex_tree, "What caused the decline in operating
 
 ## Core Modules
 
-```text
-pageindex/graph/
-  schema.py             # DocumentNode, DocumentEdge, RetrievalResult, ContextBundle
-  graph_builder.py      # PageIndex tree -> DocumentGraph
-  pagerank.py           # Personalized PageRank and helpers
-  scoring.py            # lexical seeds, structural score, evidence score
-  graph_retriever.py    # end-to-end graph retriever
-  context_builder.py    # evidence-aware context construction
-  debug.py              # graph stats and debug helpers
-```
+- `pageindex/graph/schema.py`: nodes, edges, retrieval results, context bundles.
+- `pageindex/graph/graph_builder.py`: PageIndex tree to `DocumentGraph`.
+- `pageindex/graph/pagerank.py`: pure-Python Personalized PageRank.
+- `pageindex/graph/scoring.py`: lexical seeds, structural score, evidence score.
+- `pageindex/graph/graph_retriever.py`: end-to-end graph retrieval.
+- `pageindex/graph/context_builder.py`: citation-aware context construction.
 
 ## Examples
 
@@ -149,6 +165,15 @@ python examples/visualize_ppr_vs_tree_route.py
 python examples/visualize_retrieval_experiment.py
 ```
 
+Reproduce the highlighted FinanceBench retrieval result:
+
+```bash
+python examples/financebench_retrieval_eval.py \
+  --min_doc_evidence 1 \
+  --top_k 5 \
+  --output_csv examples/outputs/financebench_retrieval_eval_top5_all150.csv
+```
+
 ## Demo: Did One Person Write Dream of the Red Chamber?
 
 中文名：**《红楼梦》作者一致性图检索实验**
@@ -179,16 +204,7 @@ python demos/hongloumeng_pageindex_baseline_demo.py \
   --top_k 12
 ```
 
-Outputs include:
-
-- `outputs/hongloumeng_authorship_report.md`
-- `outputs/hongloumeng_authorship_report.json`
-- `outputs/hongloumeng_evidence_graph.json`
-- `outputs/hongloumeng_evidence_graph.html`
-- `outputs/hongloumeng_first80_last40_graph.html`
-- `outputs/hongloumeng_pageindex_baseline_report.md`
-- `outputs/hongloumeng_pageindex_baseline_report.json`
-- `outputs/hongloumeng_pageindex_tree.json`
+Outputs include Markdown reports, JSON reports, a PageIndex-compatible chapter tree, and HTML/JSON evidence graph visualizations under `outputs/`.
 
 The PageIndex-style baseline builds a chapter tree and retrieves relevant chapters. PageRankRAG extends that tree into an evidence graph and retrieves cross-chapter evidence paths such as character -> motif -> event -> later chapter.
 
@@ -200,74 +216,6 @@ The report contains five evidence clusters:
 4. 家族衰败主题
 5. 叙事与语言风格信号
 
-## FinanceBench Experiments
-
-The repository includes a local FinanceBench evaluation harness and result artifacts. See [experiment.md](experiment.md) for the complete report.
-
-### Retrieval-Only Results
-
-Full 150-case FinanceBench annotation-derived evaluation, `top_k=5`:
-
-| Method | n | Recall | Precision | MRR | nDCG |
-|---|---:|---:|---:|---:|---:|
-| `ppr_graph` | 150 | 0.968 | 0.241 | 0.786 | 0.826 |
-| `tree_route` | 150 | 0.602 | 0.139 | 0.693 | 0.623 |
-
-Nontrivial 57-case subset, `top_k=5`:
-
-| Method | n | Recall | Precision | MRR | nDCG |
-|---|---:|---:|---:|---:|---:|
-| `ppr_graph` | 57 | 0.915 | 0.239 | 0.610 | 0.670 |
-| `tree_route` | 57 | 0.357 | 0.084 | 0.421 | 0.371 |
-
-### GPT QA Results
-
-Full 150-case FinanceBench evaluation with `gpt-4o-mini`:
-
-| Method | n | AnswerAcc | OracleSupport | TokenF1 |
-|---|---:|---:|---:|---:|
-| `ppr_graph` | 150 | 0.353 | 0.513 | 0.198 |
-| `tree_route` | 150 | 0.353 | 0.453 | 0.198 |
-
-Interpretation: PPR improves evidence coverage, especially for domain-relevant and novel-generated questions. In this experiment, final answer accuracy is still tied because answer synthesis, numeric normalization, and table-aware reasoning remain bottlenecks.
-
-## Reproduce FinanceBench Experiments
-
-Retrieval-only full run:
-
-```bash
-python examples/financebench_retrieval_eval.py \
-  --min_doc_evidence 1 \
-  --top_k 5 \
-  --output_csv examples/outputs/financebench_retrieval_eval_top5_all150.csv
-```
-
-Local no-API QA:
-
-```bash
-python examples/financebench_qa_eval.py \
-  --generator extractive \
-  --top_k 5 \
-  --min_doc_evidence 1 \
-  --output_csv examples/outputs/financebench_qa_eval_top5_all150.csv
-```
-
-OpenAI-backed QA:
-
-```bash
-export OPENAI_API_KEY="..."
-
-python examples/financebench_qa_eval.py \
-  --generator openai \
-  --model gpt-4o-mini \
-  --top_k 5 \
-  --min_doc_evidence 1 \
-  --openai_batch_size 10 \
-  --max_context_chars 10000 \
-  --output_csv examples/outputs/financebench_qa_eval_openai_top5_all150.csv \
-  --api_sleep 1
-```
-
 ## Tests
 
 ```bash
@@ -277,7 +225,7 @@ python -m pytest -q
 Current local verification:
 
 ```text
-17 passed
+26 passed
 ```
 
 ## Relationship to PageIndex
