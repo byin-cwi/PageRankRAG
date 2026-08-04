@@ -46,7 +46,7 @@ jobs:
             echo "number=$ISSUE_NUMBER" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: anthropics/claude-code-action@v1
+      - uses: anthropics/claude-code-action@v1.0.183
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
